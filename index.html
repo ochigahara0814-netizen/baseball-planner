@@ -16,6 +16,8 @@
   --bg-dark-2: #0f5339;
   --accent: #e8361f;
   --accent-2: #f5b800;
+  --warn: #e8361f;
+  --warn-bg: #fef0ed;
   --ink: #1a1a1a;
   --ink-2: #5a5a5a;
   --ink-3: #8a8a8a;
@@ -39,7 +41,7 @@ body {
     radial-gradient(circle at 80% 90%, rgba(10,61,46,0.05) 0%, transparent 40%);
 }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-.display-font { font-family: 'Oswald', 'Noto Sans JP', sans-serif; letter-spacing: 0.02em; }
+input { font-family: inherit; }
 
 .app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 100px; }
 
@@ -73,22 +75,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .back-btn:active { background: rgba(255,255,255,0.2); }
 
 /* ===== Step Indicator ===== */
-.steps {
-  display: flex;
-  gap: 6px;
-  padding: 12px 18px 0;
-}
-.step {
-  flex: 1;
-  height: 3px;
-  background: var(--line);
-  border-radius: 2px;
-  transition: background 0.3s;
-}
+.steps { display: flex; gap: 6px; padding: 12px 18px 0; }
+.step { flex: 1; height: 3px; background: var(--line); border-radius: 2px; transition: background 0.3s; }
 .step.active { background: var(--accent); }
 .step.done { background: var(--bg-dark); }
 
-/* ===== Content Area ===== */
+/* ===== Screens ===== */
 .screen { padding: 20px 18px; display: none; animation: slideIn 0.25s ease-out; }
 .screen.active { display: block; }
 @keyframes slideIn {
@@ -104,15 +96,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   text-transform: uppercase;
   margin-bottom: 8px;
 }
-.section-title {
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1.3;
-  margin-bottom: 6px;
-}
+.section-title { font-size: 22px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
 .section-subtitle { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-bottom: 20px; }
 
-/* ===== Choice Cards (区分・人数選択) ===== */
+/* ===== Choice Cards ===== */
 .choice-list { display: flex; flex-direction: column; gap: 10px; }
 .choice-card {
   background: var(--bg-card);
@@ -131,11 +118,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .choice-card:active { transform: scale(0.98); }
 .choice-card.selected { border-color: var(--bg-dark); background: #fff; box-shadow: var(--shadow); }
 .choice-card.selected::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: var(--accent);
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent);
 }
 .choice-icon {
   width: 48px; height: 48px;
@@ -166,19 +149,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 100%;
   text-align: left;
   transition: all 0.15s;
-  position: relative;
 }
 .adult-card:active { transform: scale(0.98); }
 .adult-card.selected { border-color: var(--bg-dark); background: var(--bg-dark); color: #fff; }
 .adult-card.selected .adult-meta { color: rgba(255,255,255,0.75); }
 .adult-card.selected .pattern-tag { background: var(--accent-2); color: var(--ink); }
 .adult-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.adult-number {
-  font-family: 'Oswald', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-}
+.adult-number { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; }
 .pattern-tag {
   font-family: 'Oswald', sans-serif;
   font-size: 11px;
@@ -191,16 +168,87 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .adult-meta { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
 
+/* ===== Time Setting ===== */
+.time-input-group {
+  background: var(--bg-card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.time-input-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  flex-shrink: 0;
+  width: 70px;
+}
+.time-input-field {
+  flex: 1;
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--bg-dark);
+  background: transparent;
+  border: none;
+  outline: none;
+  text-align: center;
+  letter-spacing: 0.05em;
+  padding: 4px;
+  min-width: 0;
+}
+.time-input-field::-webkit-calendar-picker-indicator { opacity: 0.4; }
+.time-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.preset-btn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-card);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+.preset-btn:active { background: var(--bg-dark); color: #fff; }
+.duration-display {
+  background: var(--bg-dark);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-align: center;
+  margin-top: 8px;
+}
+.duration-display-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--accent-2);
+  margin-bottom: 4px;
+}
+.duration-display-value { font-family: 'Oswald', sans-serif; font-size: 32px; font-weight: 700; }
+.duration-display-value small { font-size: 14px; font-weight: 400; opacity: 0.8; }
+
 /* ===== Timeline Builder ===== */
 .timeline-summary {
   background: var(--bg-dark);
   color: #fff;
   border-radius: 14px;
   padding: 14px 16px;
-  margin-bottom: 16px;
-  display: flex;
-  gap: 14px;
+  margin-bottom: 14px;
 }
+.timeline-summary-row { display: flex; gap: 14px; margin-bottom: 10px; }
+.timeline-summary-row:last-child { margin-bottom: 0; }
 .timeline-summary-item { flex: 1; }
 .summary-label {
   font-family: 'Oswald', sans-serif;
@@ -213,61 +261,142 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .summary-value { font-size: 14px; font-weight: 700; }
 .summary-value small { font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.7); }
 
-.slot-list { display: flex; flex-direction: column; gap: 10px; }
-.slot-card {
+/* Time progress bar */
+.time-bar {
+  background: rgba(255,255,255,0.15);
+  height: 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.time-bar-fill {
+  height: 100%;
+  background: var(--accent-2);
+  border-radius: 4px;
+  transition: width 0.3s, background 0.3s;
+}
+.time-bar-fill.over { background: var(--accent); }
+
+/* Alert banner */
+.alert-banner {
+  background: var(--warn-bg);
+  border: 2px solid var(--warn);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: none;
+  gap: 10px;
+  align-items: flex-start;
+}
+.alert-banner.visible { display: flex; animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.alert-icon { font-size: 22px; flex-shrink: 0; }
+.alert-body { flex: 1; min-width: 0; }
+.alert-title { font-size: 14px; font-weight: 700; color: var(--warn); margin-bottom: 2px; }
+.alert-msg { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+
+.timeline-list { display: flex; flex-direction: column; gap: 8px; }
+
+/* ===== Timeline Item ===== */
+.t-item {
   background: var(--bg-card);
-  border-radius: 14px;
-  border: 1px solid var(--line-2);
-  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line-2);
+  padding: 12px 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: var(--shadow);
-  transition: all 0.15s;
+  gap: 10px;
+  position: relative;
+  transition: border-color 0.15s;
 }
-.slot-card:active { transform: scale(0.99); }
-.slot-card.filled { border-color: var(--bg-dark); }
-.slot-card.rest { background: #fdf6e3; border-style: dashed; border-color: var(--accent-2); }
-.slot-card.finale { background: linear-gradient(135deg, #fff3eb 0%, #fff 100%); border-color: var(--accent); }
-.slot-time {
+.t-item.fixed { background: #f9f6ed; border-color: var(--line); border-style: dashed; }
+.t-item.rest { background: #fdf6e3; border-color: var(--accent-2); }
+.t-item.station { border-color: var(--bg-dark); }
+.t-item.station.empty { border-style: dashed; border-color: var(--line); }
+.t-item.finale { background: linear-gradient(135deg, #fff3eb 0%, #fff 100%); border-color: var(--accent); }
+
+.t-time {
   font-family: 'Oswald', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--bg-dark);
+  min-width: 42px;
   flex-shrink: 0;
-  line-height: 1.1;
+  line-height: 1.2;
   text-align: center;
-  min-width: 48px;
 }
-.slot-time small { font-size: 10px; font-weight: 500; color: var(--ink-3); display: block; margin-top: 2px; }
-.slot-body { flex: 1; min-width: 0; }
-.slot-label {
+.t-body { flex: 1; min-width: 0; }
+.t-label {
   font-family: 'Oswald', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--ink-3);
   text-transform: uppercase;
   margin-bottom: 2px;
 }
-.slot-card.finale .slot-label { color: var(--accent); }
-.slot-card.rest .slot-label { color: #b88a00; }
-.slot-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
-.slot-empty { color: var(--ink-3); font-weight: 500; }
-.slot-edit {
-  background: var(--bg-dark);
-  color: #fff;
+.t-item.rest .t-label { color: #b88a00; }
+.t-item.finale .t-label { color: var(--accent); }
+.t-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.t-title.empty { color: var(--ink-3); font-weight: 500; }
+.t-duration {
   font-family: 'Oswald', sans-serif;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 8px 12px;
-  border-radius: 8px;
+  color: var(--ink-2);
+  background: var(--line-2);
+  padding: 4px 8px;
+  border-radius: 6px;
   flex-shrink: 0;
 }
-.slot-card.filled .slot-edit { background: var(--line); color: var(--ink-2); }
-.slot-card.finale .slot-edit { background: var(--accent); }
+.t-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.t-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+.t-btn:active { background: var(--line); }
+.t-btn.del { color: var(--warn); }
+.t-btn.move:disabled { opacity: 0.3; }
 
-/* ===== Menu Picker (Bottom Sheet) ===== */
+/* Add buttons between items */
+.add-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  justify-content: center;
+}
+.add-btn-mini {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--bg-card);
+  color: var(--bg-dark);
+  border: 1.5px dashed var(--bg-dark);
+  padding: 7px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.add-btn-mini:active { background: var(--bg-dark); color: #fff; }
+.add-btn-mini.rest { color: #b88a00; border-color: var(--accent-2); }
+.add-btn-mini.rest:active { background: var(--accent-2); color: var(--ink); }
+
+/* ===== Bottom Sheet (menu picker / time picker / item type picker) ===== */
 .sheet-bg {
   position: fixed;
   inset: 0;
@@ -293,18 +422,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .sheet.open { transform: translateY(0); }
-.sheet-handle {
-  width: 40px; height: 4px;
-  background: var(--line);
-  border-radius: 2px;
-  margin: 8px auto 0;
-  flex-shrink: 0;
-}
-.sheet-header {
-  padding: 12px 18px 10px;
-  border-bottom: 1px solid var(--line-2);
-  flex-shrink: 0;
-}
+.sheet-handle { width: 40px; height: 4px; background: var(--line); border-radius: 2px; margin: 8px auto 0; flex-shrink: 0; }
+.sheet-header { padding: 12px 18px 10px; border-bottom: 1px solid var(--line-2); flex-shrink: 0; }
 .sheet-title { font-size: 16px; font-weight: 700; }
 .sheet-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
 .sheet-tabs {
@@ -331,14 +450,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   flex-shrink: 0;
 }
 .tab-btn.active { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
-.sheet-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px 18px 24px;
-  -webkit-overflow-scrolling: touch;
-}
+.sheet-body { flex: 1; overflow-y: auto; padding: 14px 18px 24px; -webkit-overflow-scrolling: touch; }
 
-/* ===== Menu Cards (in picker) ===== */
+/* Menu cards in picker */
 .menu-grid { display: flex; flex-direction: column; gap: 10px; }
 .menu-card {
   background: var(--bg-card);
@@ -382,15 +496,89 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .menu-tag.adult { background: #fde8e4; color: #8a2410; }
 .menu-tag.solo { background: #e3f0e5; color: #1f5c35; }
 .menu-tag.tool { background: #e8eef5; color: #2a4766; }
+.menu-empty { padding: 40px 20px; text-align: center; color: var(--ink-3); font-size: 13px; }
 
-.menu-empty {
-  padding: 40px 20px;
+/* Item type picker (in sheet) */
+.type-grid { display: flex; flex-direction: column; gap: 10px; }
+.type-card {
+  background: var(--bg-card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.12s;
+}
+.type-card:active { transform: scale(0.98); border-color: var(--bg-dark); }
+.type-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.type-icon.station { background: #d8e6dd; }
+.type-icon.rest { background: #fdf6e3; }
+.type-icon.finale { background: #fff3eb; }
+.type-body { flex: 1; }
+.type-title { font-size: 15px; font-weight: 700; }
+.type-desc { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+/* Duration picker */
+.dur-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.dur-btn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  padding: 14px 4px;
+  border-radius: 12px;
+}
+.dur-btn:active, .dur-btn.selected { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
+.dur-custom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.dur-custom-label { font-size: 13px; color: var(--ink-2); flex-shrink: 0; }
+.dur-stepper { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.dur-step-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--bg-dark);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+}
+.dur-step-btn:active { background: var(--bg-dark); color: #fff; }
+.dur-input {
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  width: 50px;
   text-align: center;
-  color: var(--ink-3);
-  font-size: 13px;
+  border: none;
+  background: transparent;
+  outline: none;
 }
 
-/* ===== Bottom Fixed Bar ===== */
+/* ===== Bottom Bar ===== */
 .bottom-bar {
   position: fixed;
   bottom: 0; left: 0; right: 0;
@@ -448,9 +636,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   overflow: hidden;
 }
 .summary-hero::before {
-  content: '';
-  position: absolute;
-  top: -20px; right: -20px;
+  content: ''; position: absolute; top: -20px; right: -20px;
   width: 120px; height: 120px;
   background: radial-gradient(circle, rgba(245,184,0,0.2) 0%, transparent 70%);
 }
@@ -478,6 +664,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .summary-item.rest { border-left-color: var(--accent-2); background: #fdf6e3; }
 .summary-item.finale { border-left-color: var(--accent); }
+.summary-item.fixed { border-left-color: var(--line); background: #f9f6ed; }
 .summary-item-time {
   font-family: 'Oswald', sans-serif;
   font-size: 13px;
@@ -489,6 +676,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .summary-item-body { flex: 1; }
 .summary-item-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
 .summary-item-desc { font-size: 11px; color: var(--ink-2); line-height: 1.5; }
+.summary-dur {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
 
 .copy-box {
   background: var(--ink);
@@ -524,7 +717,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ===== Utility ===== */
 .divider { height: 1px; background: var(--line-2); margin: 20px 0; }
 .hint-box {
   background: #fff9f0;
@@ -534,7 +726,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-size: 12px;
   color: #6b4e00;
   line-height: 1.6;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .hint-box strong { color: #8a5c00; }
 </style>
@@ -543,7 +735,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 <div class="app">
 
-<!-- Header -->
 <div class="header">
   <div class="header-inner">
     <button class="back-btn" id="backBtn" style="visibility:hidden">←</button>
@@ -555,12 +746,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </div>
 </div>
 
-<!-- Step indicator -->
 <div class="steps">
   <div class="step" id="step1"></div>
   <div class="step" id="step2"></div>
   <div class="step" id="step3"></div>
   <div class="step" id="step4"></div>
+  <div class="step" id="step5"></div>
 </div>
 
 <!-- Screen 1: Category -->
@@ -568,7 +759,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   <div class="section-label">STEP 01 / カテゴリ</div>
   <h1 class="section-title">今日は何の練習？</h1>
   <p class="section-subtitle">練習区分を選んでください。メニューリストが切り替わります。</p>
-
   <div class="choice-list">
     <button class="choice-card" data-cat="batting" onclick="selectCategory('batting')">
       <div class="choice-icon">B</div>
@@ -601,53 +791,87 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <div class="screen" id="screen2">
   <div class="section-label">STEP 02 / 体制</div>
   <h1 class="section-title">大人は何人いる？</h1>
-  <p class="section-subtitle">人数に応じてステーション数が自動で決まります。</p>
-
+  <p class="section-subtitle">人数に応じてステーション数が決まります。</p>
   <div class="adult-list">
     <button class="adult-card" data-count="1" onclick="selectAdultCount(1)">
       <div class="adult-top">
         <div class="adult-number">1-2<span style="font-size:14px; color:var(--ink-2); margin-left:4px">人</span></div>
         <div class="pattern-tag">PATTERN A</div>
       </div>
-      <div class="adult-meta">2ステーション制（子ども6〜7人／班）・高学年リーダー制あり・30分ローテ</div>
+      <div class="adult-meta">2ステーション制（子ども6〜7人／班）・高学年リーダー制あり</div>
     </button>
     <button class="adult-card" data-count="2" onclick="selectAdultCount(2)">
       <div class="adult-top">
         <div class="adult-number">3-4<span style="font-size:14px; color:var(--ink-2); margin-left:4px">人</span></div>
         <div class="pattern-tag">PATTERN B</div>
       </div>
-      <div class="adult-meta">3ステーション制（子ども4〜5人／班）・20分ローテ・バランス型</div>
+      <div class="adult-meta">3ステーション制（子ども4〜5人／班）・バランス型</div>
     </button>
     <button class="adult-card" data-count="3" onclick="selectAdultCount(3)">
       <div class="adult-top">
         <div class="adult-number">5<span style="font-size:14px; color:var(--ink-2); margin-left:4px">人以上</span></div>
         <div class="pattern-tag">PATTERN C</div>
       </div>
-      <div class="adult-meta">4ステーション制（子ども3〜4人／班）・15分ローテ・個別指導枠あり</div>
+      <div class="adult-meta">4ステーション制（子ども3〜4人／班）・個別指導枠あり</div>
     </button>
   </div>
 </div>
 
-<!-- Screen 3: Timeline builder -->
+<!-- Screen 3: Time setting -->
 <div class="screen" id="screen3">
-  <div class="section-label">STEP 03 / 組み立て</div>
-  <h1 class="section-title">メニューを入れていこう</h1>
-  <p class="section-subtitle">各枠をタップしてメニューを選択。時間は自動調整されます。</p>
+  <div class="section-label">STEP 03 / 時間設定</div>
+  <h1 class="section-title">練習時間を決める</h1>
+  <p class="section-subtitle">開始・終了時刻を入れてください。アラートはこの枠を超えたら出ます。</p>
+
+  <div class="time-presets">
+    <button class="preset-btn" onclick="applyPreset('8:00','12:00')">午前 8:00〜12:00</button>
+    <button class="preset-btn" onclick="applyPreset('9:00','12:00')">9:00〜12:00</button>
+    <button class="preset-btn" onclick="applyPreset('13:00','17:00')">午後 13:00〜17:00</button>
+  </div>
+
+  <div class="time-input-group">
+    <div class="time-input-label">開始</div>
+    <input type="time" class="time-input-field" id="startTime" value="08:00" onchange="updateDuration()">
+  </div>
+  <div class="time-input-group">
+    <div class="time-input-label">終了</div>
+    <input type="time" class="time-input-field" id="endTime" value="12:00" onchange="updateDuration()">
+  </div>
+
+  <div class="duration-display">
+    <div class="duration-display-label">PRACTICE DURATION</div>
+    <div class="duration-display-value" id="durationDisplay">4<small>時間</small>00<small>分</small></div>
+  </div>
+</div>
+
+<!-- Screen 4: Timeline editor -->
+<div class="screen" id="screen4">
+  <div class="section-label">STEP 04 / 組み立て</div>
+  <h1 class="section-title">タイムラインを作る</h1>
+  <p class="section-subtitle">「＋追加」で休憩・ステーションを自由に追加。各カードの時間も自由に変更できます。</p>
 
   <div class="timeline-summary" id="timelineSummary"></div>
 
-  <div class="hint-box">
-    <strong>💡 待ち時間を出さないために</strong><br>
-    1班あたり<span id="hintPerGroup">4〜5</span>人で回す設計です。各ステーションに違うメニューを入れると子が飽きません。
+  <div class="alert-banner" id="alertBanner">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <div class="alert-title">調整が必要です</div>
+      <div class="alert-msg" id="alertMsg"></div>
+    </div>
   </div>
 
-  <div class="slot-list" id="slotList"></div>
+  <div class="hint-box">
+    <strong>💡 ヒント</strong><br>
+    アップとクールダウンは固定です。その間に「ステーション（前半/後半）」「休憩」「実戦」を自由に組み立ててください。
+  </div>
+
+  <div class="timeline-list" id="timelineList"></div>
 </div>
 
-<!-- Screen 4: Summary / Copy -->
-<div class="screen" id="screen4">
+<!-- Screen 5: Summary -->
+<div class="screen" id="screen5">
   <div class="section-label">COMPLETED / 完成</div>
-  <h1 class="section-title" id="summaryTitle">今日の練習メニュー</h1>
+  <h1 class="section-title">今日の練習メニュー</h1>
   <p class="section-subtitle">下の「コピーする」でLINEに貼り付けられます。</p>
 
   <div class="summary-hero">
@@ -671,24 +895,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 </div>
 
-<!-- Bottom fixed bar -->
 <div class="bottom-bar" id="bottomBar">
   <button class="primary-btn" id="primaryActionBtn" onclick="nextStep()">次へ</button>
 </div>
 
-<!-- Menu picker sheet -->
 <div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
     <div class="sheet-title" id="sheetTitle">メニューを選ぶ</div>
-    <div class="sheet-sub" id="sheetSub">タップして選択してください</div>
+    <div class="sheet-sub" id="sheetSub"></div>
   </div>
   <div class="sheet-tabs" id="sheetTabs"></div>
   <div class="sheet-body" id="sheetBody"></div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast">コピーしました</div>
 
 <script>
@@ -703,14 +924,12 @@ const MENU_DB = {
       { id: 'game', name: '実戦系' }
     ],
     finaleCategory: 'game',
-    finaleName: '締めの実戦メニュー',
     menus: [
       { id: 'b01', cat: 'tee', name: '通常ティー打撃', desc: 'ティーに置いたボールを打つ基本形。フォーム固めに最適。', tags: ['solo', 'ティースタンド'] },
       { id: 'b02', cat: 'tee', name: '高低ティー', desc: '高め・真ん中・低めを3球ずつ交互に。コース対応力UP。', tags: ['adult', 'ティースタンド'] },
       { id: 'b03', cat: 'tee', name: '内外角ティー', desc: '内角はインサイドアウト、外角は踏み込みを意識。', tags: ['adult', 'ティースタンド'] },
       { id: 'b04', cat: 'tee', name: '連続ティー', desc: '置いては打つを10球連続。スイング量を稼ぐ。', tags: ['adult', 'ティースタンド'] },
       { id: 'b05', cat: 'tee', name: '片手ティー', desc: '右手のみ・左手のみで打つ。各腕の使い方を体感。', tags: ['solo', 'ティースタンド'] },
-
       { id: 'b10', cat: 'toss', name: '正面トス', desc: '正面からの短いトスをネットに打ち返す。タイミング練習。', tags: ['adult', 'トスネット'] },
       { id: 'b11', cat: 'toss', name: '横トス', desc: '横から軽く投げる。ミート技術の基本。', tags: ['adult', 'トスネット'] },
       { id: 'b12', cat: 'toss', name: 'ワンバウンドトス', desc: 'ワンバウンドで投げて打つ。目線の安定。', tags: ['adult', 'トスネット'] },
@@ -718,13 +937,11 @@ const MENU_DB = {
       { id: 'b14', cat: 'toss', name: '反対方向トス', desc: '逆方向に打つことだけを狙う。流し打ち習得。', tags: ['adult', 'トスネット'] },
       { id: 'b15', cat: 'toss', name: '速いトス', desc: 'テンポ速め。瞬発力とスイングスピード。', tags: ['adult', 'トスネット'] },
       { id: 'b16', cat: 'toss', name: '遅いトス＋タイミング', desc: 'あえて遅く投げて、待つ力を養う。', tags: ['adult', 'トスネット'] },
-
       { id: 'b20', cat: 'swing', name: 'フォーム確認素振り', desc: '鏡や動画を見ながらフォームチェック。10回×3セット。', tags: ['solo'] },
       { id: 'b21', cat: 'swing', name: '号令素振り', desc: '「構え・テイクバック・スイング」を号令で分解。', tags: ['adult'] },
       { id: 'b22', cat: 'swing', name: 'コース想定素振り', desc: '「インハイ」「アウトロー」など声出しで素振り。', tags: ['solo'] },
       { id: 'b23', cat: 'swing', name: '重いバット素振り', desc: 'マスコットバットで振る。筋力・フォーム維持。', tags: ['solo'] },
       { id: 'b24', cat: 'swing', name: 'ラダー＋素振り', desc: 'ラダーで軽くステップ→素振り。体幹連動。', tags: ['solo'] },
-
       { id: 'b30', cat: 'game', name: 'ケース打撃', desc: '「ノーアウト1塁、送りバント」など状況設定して打つ。', tags: ['adult'] },
       { id: 'b31', cat: 'game', name: '紅白戦', desc: 'チーム内を2分して試合形式。最後の仕上げに。', tags: ['adult'] },
       { id: 'b32', cat: 'game', name: 'シートバッティング', desc: '守備陣つけて打つ。打撃と守備の実戦感覚。', tags: ['adult'] },
@@ -741,24 +958,20 @@ const MENU_DB = {
       { id: 'game', name: '実戦' }
     ],
     finaleCategory: 'game',
-    finaleName: '締めの実戦メニュー',
     menus: [
       { id: 'f01', cat: 'grounder', name: '正面ゴロ（近距離）', desc: '10m程度で正面のゴロを取る基本。捕球姿勢の確認。', tags: ['adult'] },
       { id: 'f02', cat: 'grounder', name: '左右ゴロ', desc: '左右に振って捕球。フットワーク養成。', tags: ['adult'] },
       { id: 'f03', cat: 'grounder', name: 'バウンドゴロ', desc: 'イレギュラー想定。ハーフバウンドの処理。', tags: ['adult'] },
       { id: 'f04', cat: 'grounder', name: 'ペアゴロ捕球', desc: '子ども同士でゴロを転がし合う。基本動作の反復。', tags: ['solo'] },
       { id: 'f05', cat: 'grounder', name: 'ランニングスロー', desc: 'ゴロ→捕球→走って送球。試合で多い形。', tags: ['adult'] },
-
       { id: 'f10', cat: 'fly', name: '近距離フライ', desc: '短い距離のフライを手投げで。落下点の感覚。', tags: ['adult'] },
       { id: 'f11', cat: 'fly', name: '中距離フライ', desc: 'ノックで外野フライ。打球判断力。', tags: ['adult'] },
       { id: 'f12', cat: 'fly', name: '背面フライ', desc: '頭の後ろへのフライ。後ろ向きの走り方。', tags: ['adult'] },
       { id: 'f13', cat: 'fly', name: 'ペアキャッチフライ', desc: '子ども同士でトスフライ。基本の反復。', tags: ['solo'] },
-
       { id: 'f20', cat: 'coop', name: '中継プレー', desc: '外野→中継→本塁の送球連携。', tags: ['adult'] },
       { id: 'f21', cat: 'coop', name: 'ダブルプレー', desc: '4-6-3、6-4-3の基本動作。', tags: ['adult'] },
       { id: 'f22', cat: 'coop', name: 'ピックオフ', desc: '内野の牽制連携。サインプレー。', tags: ['adult'] },
       { id: 'f23', cat: 'coop', name: 'バント処理', desc: '投手・捕手・一三塁手の連携。', tags: ['adult'] },
-
       { id: 'f30', cat: 'game', name: 'シートノック', desc: 'ポジション別にノック。試合形式の仕上げ。', tags: ['adult'] },
       { id: 'f31', cat: 'game', name: 'ケースノック', desc: '「ランナー2塁」など状況設定でノック。', tags: ['adult'] },
       { id: 'f32', cat: 'game', name: '連携紅白戦', desc: '守備重視の紅白戦。エラー後の切替も。', tags: ['adult'] }
@@ -773,21 +986,17 @@ const MENU_DB = {
       { id: 'game', name: '実戦' }
     ],
     finaleCategory: 'game',
-    finaleName: '締めの実戦メニュー',
     menus: [
       { id: 'r01', cat: 'start', name: '一次リード', desc: '投手に対する基本のリード幅。投球フォーム確認。', tags: ['adult'] },
       { id: 'r02', cat: 'start', name: '二次リード', desc: 'ボールが捕手へ届くまでのシャッフル。タイミング。', tags: ['adult'] },
       { id: 'r03', cat: 'start', name: '盗塁スタート', desc: 'クイック投球への反応。ピッチャー役がいれば実戦的。', tags: ['adult'] },
       { id: 'r04', cat: 'start', name: 'ダッシュ反復', desc: '一塁〜二塁の全力走。タイム計測で競争心を刺激。', tags: ['solo'] },
-
       { id: 'r10', cat: 'return', name: '帰塁の基本', desc: 'ベースへの戻り方・頭から戻るタイミング。', tags: ['adult'] },
       { id: 'r11', cat: 'return', name: '牽制対応', desc: '牽制球への帰塁。姿勢と判断力。', tags: ['adult'] },
       { id: 'r12', cat: 'return', name: 'ハーフウェイ', desc: '打球を見て進塁か帰塁か判断する。', tags: ['adult'] },
-
       { id: 'r20', cat: 'slide', name: 'ストレートスライディング', desc: '基本のスライディング。フォームと恐怖心克服。', tags: ['adult'] },
       { id: 'r21', cat: 'slide', name: 'フックスライディング', desc: '回り込み系。応用技術。', tags: ['adult'] },
       { id: 'r22', cat: 'slide', name: 'ヘッドスライディング', desc: '頭から滑る。安全指導も重要。', tags: ['adult'] },
-
       { id: 'r30', cat: 'game', name: 'ベースランニング1周', desc: 'タイム計測で1周走。各塁の回り方。', tags: ['adult'] },
       { id: 'r31', cat: 'game', name: 'ケース走塁', desc: '「ノーアウト1塁、外野フライ」など状況判断。', tags: ['adult'] },
       { id: 'r32', cat: 'game', name: '走塁紅白戦', desc: '走塁プレーに重点を置いた試合形式。', tags: ['adult'] }
@@ -795,31 +1004,43 @@ const MENU_DB = {
   }
 };
 
-// ========== PATTERNS ==========
-const PATTERNS = {
-  1: { label: 'PATTERN A', stations: 2, groupSize: '6-7', rotateMin: 30, blocks: 2, blockMin: 60 },
-  2: { label: 'PATTERN B', stations: 3, groupSize: '4-5', rotateMin: 20, blocks: 3, blockMin: 60 },
-  3: { label: 'PATTERN C', stations: 4, groupSize: '3-4', rotateMin: 15, blocks: 3, blockMin: 60 }
-};
+const REST_PRESETS = [
+  { name: '水分補給（小休憩）', duration: 10 },
+  { name: 'もぐもぐタイム', duration: 20 },
+  { name: 'ストレッチ休憩', duration: 5 }
+];
 
-const CATEGORY_LABELS = {
-  batting: 'バッティング',
-  fielding: '守備',
-  baserunning: '走塁'
+const PATTERNS = {
+  1: { label: 'PATTERN A', stations: 2, groupSize: '6-7' },
+  2: { label: 'PATTERN B', stations: 3, groupSize: '4-5' },
+  3: { label: 'PATTERN C', stations: 3, groupSize: '3-4' }
 };
+const CATEGORY_LABELS = { batting: 'バッティング', fielding: '守備', baserunning: '走塁' };
 
 // ========== STATE ==========
+// Timeline is an array of items. Each item:
+// - { type: 'fixed', label, title, duration, locked: true }  // up/cooldown
+// - { type: 'station', menuId, stationLabel, duration }       // single station slot
+// - { type: 'rest', name, duration }
+// - { type: 'finale', menuId, duration }
 const state = {
   screen: 1,
   category: null,
   adultCount: null,
-  selectedMenus: [],  // array of menu.id, length = stations count
-  finale: null,       // finale menu.id
-  activeSlot: null,   // { type: 'station' | 'finale', index: number }
+  startTime: '08:00',
+  endTime: '12:00',
+  timeline: [],
+  activeAction: null, // { kind: 'menu'|'rest'|'duration'|'addType'|'finale', itemIndex }
   activeTab: 'all'
 };
 
-// ========== SCREEN NAVIGATION ==========
+// ========== Utility ==========
+function timeToMin(t) { const [h,m] = t.split(':').map(Number); return h*60+m; }
+function fmtTime(min) { const h = Math.floor(min/60); const m = min%60; return `${h}:${String(m).padStart(2,'0')}`; }
+function getTotalDuration() { return state.timeline.reduce((sum, item) => sum + (item.duration || 0), 0); }
+function getPracticeDuration() { return timeToMin(state.endTime) - timeToMin(state.startTime); }
+
+// ========== Navigation ==========
 function goToScreen(n) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen' + n).classList.add('active');
@@ -829,53 +1050,57 @@ function goToScreen(n) {
   updateBottomBar();
   window.scrollTo(0, 0);
 }
-
 function updateSteps() {
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 5; i++) {
     const el = document.getElementById('step' + i);
     el.classList.remove('active', 'done');
     if (i < state.screen) el.classList.add('done');
     if (i === state.screen) el.classList.add('active');
   }
 }
-
 function updateHeader() {
-  const titles = {
-    1: '練習メニュープランナー',
-    2: '体制を決める',
-    3: 'メニュー組み立て',
-    4: '完成'
-  };
+  const titles = {1:'練習メニュープランナー',2:'体制を決める',3:'時間設定',4:'タイムライン',5:'完成'};
   document.getElementById('screenTitle').textContent = titles[state.screen];
   const backBtn = document.getElementById('backBtn');
-  backBtn.style.visibility = state.screen > 1 && state.screen < 4 ? 'visible' : 'hidden';
+  backBtn.style.visibility = state.screen > 1 && state.screen < 5 ? 'visible' : 'hidden';
 }
-
 function updateBottomBar() {
   const bar = document.getElementById('bottomBar');
   const btn = document.getElementById('primaryActionBtn');
-  if (state.screen === 1 || state.screen === 4) { bar.classList.remove('visible'); return; }
+  if (state.screen === 1 || state.screen === 5) { bar.classList.remove('visible'); return; }
   bar.classList.add('visible');
   if (state.screen === 2) {
-    btn.textContent = 'メニュー組み立てへ ›';
+    btn.textContent = '時間設定へ ›';
     btn.disabled = !state.adultCount;
   } else if (state.screen === 3) {
-    const allFilled = state.selectedMenus.every(m => m) && state.finale;
-    btn.textContent = allFilled ? '完成！LINE用テキスト生成 ›' : `あと${state.selectedMenus.filter(m => !m).length + (state.finale ? 0 : 1)}枠`;
-    btn.disabled = !allFilled;
+    const dur = getPracticeDuration();
+    btn.textContent = dur > 0 ? 'タイムライン編集へ ›' : '時刻を確認してください';
+    btn.disabled = dur <= 0;
+  } else if (state.screen === 4) {
+    const total = getTotalDuration();
+    const limit = getPracticeDuration();
+    const incomplete = state.timeline.some(it => (it.type === 'station' && !it.menuId) || (it.type === 'finale' && !it.menuId));
+    if (incomplete) {
+      btn.textContent = '未選択のメニューがあります';
+      btn.disabled = true;
+    } else if (total > limit) {
+      btn.textContent = `合計 ${total}分 / 上限 ${limit}分（超過）`;
+      btn.disabled = true;
+    } else {
+      btn.textContent = `完成！LINE用テキスト生成 ›`;
+      btn.disabled = false;
+    }
   }
 }
-
-document.getElementById('backBtn').onclick = () => {
-  if (state.screen > 1) goToScreen(state.screen - 1);
-};
+document.getElementById('backBtn').onclick = () => { if (state.screen > 1) goToScreen(state.screen - 1); };
 
 function nextStep() {
-  if (state.screen === 2 && state.adultCount) { initSlots(); goToScreen(3); }
-  else if (state.screen === 3) { renderSummary(); goToScreen(4); }
+  if (state.screen === 2 && state.adultCount) goToScreen(3);
+  else if (state.screen === 3) { initTimeline(); goToScreen(4); }
+  else if (state.screen === 4) { renderSummary(); goToScreen(5); }
 }
 
-// ========== STEP 1: Category ==========
+// ========== Step 1: Category ==========
 function selectCategory(cat) {
   state.category = cat;
   document.querySelectorAll('#screen1 .choice-card').forEach(c => c.classList.remove('selected'));
@@ -883,7 +1108,7 @@ function selectCategory(cat) {
   setTimeout(() => goToScreen(2), 180);
 }
 
-// ========== STEP 2: Adult Count ==========
+// ========== Step 2: Adult Count ==========
 function selectAdultCount(n) {
   state.adultCount = n;
   document.querySelectorAll('#screen2 .adult-card').forEach(c => c.classList.remove('selected'));
@@ -891,229 +1116,342 @@ function selectAdultCount(n) {
   updateBottomBar();
 }
 
-// ========== STEP 3: Timeline Builder ==========
-function initSlots() {
-  const pattern = PATTERNS[state.adultCount];
-  state.selectedMenus = new Array(pattern.stations).fill(null);
-  state.finale = null;
-
-  // Update summary
-  const cat = CATEGORY_LABELS[state.category];
-  document.getElementById('timelineSummary').innerHTML = `
-    <div class="timeline-summary-item">
-      <div class="summary-label">CATEGORY</div>
-      <div class="summary-value">${cat}</div>
-    </div>
-    <div class="timeline-summary-item">
-      <div class="summary-label">PATTERN</div>
-      <div class="summary-value">${pattern.label}</div>
-    </div>
-    <div class="timeline-summary-item">
-      <div class="summary-label">STATIONS</div>
-      <div class="summary-value">${pattern.stations}<small> / ${pattern.rotateMin}分ローテ</small></div>
-    </div>
-  `;
-  document.getElementById('hintPerGroup').textContent = pattern.groupSize;
-
-  renderSlots();
+// ========== Step 3: Time setting ==========
+function applyPreset(start, end) {
+  document.getElementById('startTime').value = start;
+  document.getElementById('endTime').value = end;
+  state.startTime = start;
+  state.endTime = end;
+  updateDuration();
 }
-
-function renderSlots() {
-  const pattern = PATTERNS[state.adultCount];
-  const cat = MENU_DB[state.category];
-  const slotList = document.getElementById('slotList');
-
-  // Build schedule (8:00 start assumed)
-  const schedule = buildSchedule();
-  let html = '';
-
-  schedule.forEach(item => {
-    if (item.type === 'fixed') {
-      html += `
-        <div class="slot-card rest">
-          <div class="slot-time">${item.time}<small>${item.duration}分</small></div>
-          <div class="slot-body">
-            <div class="slot-label">${item.label}</div>
-            <div class="slot-title">${item.title}</div>
-          </div>
-        </div>`;
-    } else if (item.type === 'station') {
-      const menuId = state.selectedMenus[item.index];
-      const menu = menuId ? cat.menus.find(m => m.id === menuId) : null;
-      html += `
-        <div class="slot-card ${menu ? 'filled' : ''}" onclick="openSheet('station', ${item.index})">
-          <div class="slot-time">${item.time}<small>${item.duration}分</small></div>
-          <div class="slot-body">
-            <div class="slot-label">STATION ${item.index + 1} / ${cat.categories.find(c=>c.id!=='all')?.name || ''}</div>
-            <div class="slot-title ${menu ? '' : 'slot-empty'}">${menu ? menu.name : '＋ メニューを選ぶ'}</div>
-          </div>
-          <div class="slot-edit">${menu ? '変更' : '選択'}</div>
-        </div>`;
-    } else if (item.type === 'finale') {
-      const menu = state.finale ? cat.menus.find(m => m.id === state.finale) : null;
-      html += `
-        <div class="slot-card finale ${menu ? 'filled' : ''}" onclick="openSheet('finale')">
-          <div class="slot-time">${item.time}<small>${item.duration}分</small></div>
-          <div class="slot-body">
-            <div class="slot-label">FINALE / 実戦</div>
-            <div class="slot-title ${menu ? '' : 'slot-empty'}">${menu ? menu.name : '＋ 実戦メニューを選ぶ'}</div>
-          </div>
-          <div class="slot-edit">${menu ? '変更' : '選択'}</div>
-        </div>`;
-    } else if (item.type === 'block') {
-      html += `
-        <div class="slot-card" style="background:var(--bg-dark); color:#fff; border:none;">
-          <div class="slot-time" style="color:var(--accent-2)">${item.time}<small style="color:rgba(255,255,255,0.7)">${item.duration}分</small></div>
-          <div class="slot-body">
-            <div class="slot-label" style="color:var(--accent-2)">BLOCK ${item.blockNum} / ローテーション</div>
-            <div class="slot-title">全ステーション ${item.rotateMin}分で交代</div>
-          </div>
-        </div>`;
-    }
-  });
-
-  slotList.innerHTML = html;
+function updateDuration() {
+  state.startTime = document.getElementById('startTime').value;
+  state.endTime = document.getElementById('endTime').value;
+  const dur = getPracticeDuration();
+  const display = document.getElementById('durationDisplay');
+  if (dur > 0) {
+    const h = Math.floor(dur / 60);
+    const m = dur % 60;
+    display.innerHTML = `${h}<small>時間</small>${String(m).padStart(2,'0')}<small>分</small>`;
+  } else {
+    display.innerHTML = `<span style="color:var(--accent)">時間設定エラー</span>`;
+  }
   updateBottomBar();
 }
 
-function buildSchedule() {
+// ========== Step 4: Timeline editor ==========
+function initTimeline() {
   const pattern = PATTERNS[state.adultCount];
-  const schedule = [];
-  let cursor = 8 * 60; // 8:00 in minutes
-
-  // Warmup
-  schedule.push({ type: 'fixed', label: 'START / アップ', title: 'ランニング・体操・キャッチボール', time: fmt(cursor), duration: 20 });
-  cursor += 20;
-
-  // Stations intro
-  pattern.selectedMenus = []; // visual placeholder
-
-  // Show stations first (one card per station)
+  // Default skeleton: warmup + (stations for block 1) + rest + finale + cooldown
+  state.timeline = [
+    { type: 'fixed', label: 'START', title: 'アップ・準備運動', duration: 20, locked: true }
+  ];
+  // Block 1 stations (one per station count)
   for (let i = 0; i < pattern.stations; i++) {
-    schedule.push({
+    state.timeline.push({
       type: 'station',
-      index: i,
-      time: fmt(cursor + i * 2), // just for display, not accurate
-      duration: pattern.rotateMin
+      stationLabel: `ステーション${i + 1}`,
+      menuId: null,
+      duration: 25
     });
   }
+  state.timeline.push({ type: 'rest', name: '水分補給', duration: 10 });
+  state.timeline.push({ type: 'finale', menuId: null, duration: 30 });
+  state.timeline.push({ type: 'fixed', label: 'FINISH', title: 'クールダウン・整備', duration: 15, locked: true });
 
-  // Display ONE block duration showing total rotation time
-  // Each block = stations * rotateMin
-  const blockDuration = pattern.stations * pattern.rotateMin;
-  schedule.push({
-    type: 'block',
-    blockNum: 1,
-    time: fmt(cursor),
-    duration: blockDuration,
-    rotateMin: pattern.rotateMin
-  });
-  cursor += blockDuration;
-
-  // Rest
-  schedule.push({ type: 'fixed', label: 'REST / 小休憩', title: '水分補給・日陰で休む', time: fmt(cursor), duration: 10 });
-  cursor += 10;
-
-  // Block 2 (same stations rotate)
-  schedule.push({
-    type: 'block',
-    blockNum: 2,
-    time: fmt(cursor),
-    duration: blockDuration,
-    rotateMin: pattern.rotateMin
-  });
-  cursor += blockDuration;
-
-  // Big rest
-  schedule.push({ type: 'fixed', label: 'REST / もぐもぐタイム', title: '補食・水分・座って休む', time: fmt(cursor), duration: 20 });
-  cursor += 20;
-
-  // Finale
-  schedule.push({ type: 'finale', time: fmt(cursor), duration: 40 });
-  cursor += 40;
-
-  // Cooldown
-  schedule.push({ type: 'fixed', label: 'FINISH / クールダウン', title: 'ストレッチ・片付け・挨拶', time: fmt(cursor), duration: 20 });
-
-  return schedule;
+  renderTimelineSummary();
+  renderTimeline();
 }
 
-function fmt(min) {
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return `${h}:${String(m).padStart(2, '0')}`;
+function renderTimelineSummary() {
+  const pattern = PATTERNS[state.adultCount];
+  const cat = CATEGORY_LABELS[state.category];
+  const total = getTotalDuration();
+  const limit = getPracticeDuration();
+  const pct = Math.min(100, (total / limit) * 100);
+  const isOver = total > limit;
+
+  document.getElementById('timelineSummary').innerHTML = `
+    <div class="timeline-summary-row">
+      <div class="timeline-summary-item">
+        <div class="summary-label">CATEGORY</div>
+        <div class="summary-value">${cat}</div>
+      </div>
+      <div class="timeline-summary-item">
+        <div class="summary-label">PATTERN</div>
+        <div class="summary-value">${pattern.label}</div>
+      </div>
+      <div class="timeline-summary-item">
+        <div class="summary-label">TIME</div>
+        <div class="summary-value">${state.startTime}〜${state.endTime}</div>
+      </div>
+    </div>
+    <div class="timeline-summary-row">
+      <div class="timeline-summary-item">
+        <div class="summary-label">合計 / 上限</div>
+        <div class="summary-value" style="color:${isOver ? 'var(--accent)' : '#fff'}">
+          ${total}分 <small>/ ${limit}分</small>
+        </div>
+        <div class="time-bar">
+          <div class="time-bar-fill ${isOver ? 'over' : ''}" style="width:${pct}%"></div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
-// ========== MENU PICKER SHEET ==========
-function openSheet(type, index) {
-  state.activeSlot = { type, index };
-  state.activeTab = 'all';
+function renderTimeline() {
+  renderTimelineSummary();
+  const list = document.getElementById('timelineList');
   const cat = MENU_DB[state.category];
+  let cursor = timeToMin(state.startTime);
+  let html = '';
 
-  if (type === 'finale') {
-    document.getElementById('sheetTitle').textContent = cat.finaleName;
-    document.getElementById('sheetSub').textContent = '試合形式や実戦メニューで締めくくります';
+  // Show alert if over
+  const total = getTotalDuration();
+  const limit = getPracticeDuration();
+  const alertBanner = document.getElementById('alertBanner');
+  if (total > limit) {
+    document.getElementById('alertMsg').textContent = `合計 ${total}分 が練習時間 ${limit}分 を ${total - limit}分 超えています。どこかの時間を減らしてください。`;
+    alertBanner.classList.add('visible');
   } else {
-    document.getElementById('sheetTitle').textContent = `ステーション ${index + 1} のメニュー`;
-    document.getElementById('sheetSub').textContent = `${PATTERNS[state.adultCount].rotateMin}分で交代。被らないように選びましょう。`;
+    alertBanner.classList.remove('visible');
   }
 
-  renderTabs();
-  renderMenus();
+  state.timeline.forEach((item, idx) => {
+    const startTimeStr = fmtTime(cursor);
+    cursor += item.duration || 0;
 
-  document.getElementById('sheetBg').classList.add('open');
-  document.getElementById('sheet').classList.add('open');
+    if (item.type === 'fixed') {
+      html += `
+        <div class="t-item fixed">
+          <div class="t-time">${startTimeStr}</div>
+          <div class="t-body">
+            <div class="t-label">${item.label} / 固定</div>
+            <div class="t-title">${item.title}</div>
+          </div>
+          <button class="t-duration" onclick="event.stopPropagation(); openDurationPicker(${idx})">${item.duration}分</button>
+        </div>`;
+    } else if (item.type === 'station') {
+      const menu = item.menuId ? cat.menus.find(m => m.id === item.menuId) : null;
+      html += `
+        <div class="t-item station ${menu ? '' : 'empty'}">
+          <div class="t-time">${startTimeStr}</div>
+          <div class="t-body" onclick="openMenuPicker(${idx})">
+            <div class="t-label">${item.stationLabel}</div>
+            <div class="t-title ${menu ? '' : 'empty'}">${menu ? menu.name : '＋ メニューを選ぶ'}</div>
+          </div>
+          <button class="t-duration" onclick="event.stopPropagation(); openDurationPicker(${idx})">${item.duration}分</button>
+          <div class="t-actions">
+            <button class="t-btn move" ${idx <= 1 ? 'disabled' : ''} onclick="event.stopPropagation(); moveItem(${idx}, -1)">↑</button>
+            <button class="t-btn move" ${idx >= state.timeline.length - 2 ? 'disabled' : ''} onclick="event.stopPropagation(); moveItem(${idx}, 1)">↓</button>
+            <button class="t-btn del" onclick="event.stopPropagation(); deleteItem(${idx})">🗑</button>
+          </div>
+        </div>`;
+    } else if (item.type === 'rest') {
+      html += `
+        <div class="t-item rest">
+          <div class="t-time">${startTimeStr}</div>
+          <div class="t-body" onclick="openRestPicker(${idx})">
+            <div class="t-label">REST / 休憩</div>
+            <div class="t-title">${item.name}</div>
+          </div>
+          <button class="t-duration" onclick="event.stopPropagation(); openDurationPicker(${idx})">${item.duration}分</button>
+          <div class="t-actions">
+            <button class="t-btn move" ${idx <= 1 ? 'disabled' : ''} onclick="event.stopPropagation(); moveItem(${idx}, -1)">↑</button>
+            <button class="t-btn move" ${idx >= state.timeline.length - 2 ? 'disabled' : ''} onclick="event.stopPropagation(); moveItem(${idx}, 1)">↓</button>
+            <button class="t-btn del" onclick="event.stopPropagation(); deleteItem(${idx})">🗑</button>
+          </div>
+        </div>`;
+    } else if (item.type === 'finale') {
+      const menu = item.menuId ? cat.menus.find(m => m.id === item.menuId) : null;
+      html += `
+        <div class="t-item finale">
+          <div class="t-time">${startTimeStr}</div>
+          <div class="t-body" onclick="openFinalePicker(${idx})">
+            <div class="t-label">FINALE / 実戦</div>
+            <div class="t-title ${menu ? '' : 'empty'}">${menu ? menu.name : '＋ 実戦メニューを選ぶ'}</div>
+          </div>
+          <button class="t-duration" onclick="event.stopPropagation(); openDurationPicker(${idx})">${item.duration}分</button>
+          <div class="t-actions">
+            <button class="t-btn move" ${idx <= 1 ? 'disabled' : ''} onclick="event.stopPropagation(); moveItem(${idx}, -1)">↑</button>
+            <button class="t-btn move" ${idx >= state.timeline.length - 2 ? 'disabled' : ''} onclick="event.stopPropagation(); moveItem(${idx}, 1)">↓</button>
+            <button class="t-btn del" onclick="event.stopPropagation(); deleteItem(${idx})">🗑</button>
+          </div>
+        </div>`;
+    }
+
+    // Add insertion buttons between items (but not after fixed FINISH)
+    const isLastBeforeFinish = idx < state.timeline.length - 1 && state.timeline[idx + 1].type === 'fixed' && state.timeline[idx + 1].label === 'FINISH';
+    const isFirstBeforeStations = idx === 0; // after warmup
+    if (item.type !== 'fixed' || isFirstBeforeStations || isLastBeforeFinish) {
+      // Insert button after this item, but skip if next is FINISH and this is just before
+      // Actually: always show + button after every item except the very last one
+      if (idx < state.timeline.length - 1) {
+        html += `
+          <div class="add-row">
+            <button class="add-btn-mini" onclick="openAddType(${idx + 1})">＋ 追加</button>
+          </div>`;
+      }
+    }
+  });
+
+  list.innerHTML = html;
+  updateBottomBar();
 }
 
-function closeSheet() {
-  document.getElementById('sheetBg').classList.remove('open');
-  document.getElementById('sheet').classList.remove('open');
-  state.activeSlot = null;
+function moveItem(idx, dir) {
+  const newIdx = idx + dir;
+  if (newIdx <= 0 || newIdx >= state.timeline.length - 1) return; // can't move into fixed slots
+  if (state.timeline[newIdx].type === 'fixed') return;
+  [state.timeline[idx], state.timeline[newIdx]] = [state.timeline[newIdx], state.timeline[idx]];
+  renderTimeline();
 }
 
-function renderTabs() {
+function deleteItem(idx) {
+  if (state.timeline[idx].type === 'fixed') return;
+  const item = state.timeline[idx];
+  let itemName = '';
+  if (item.type === 'station') {
+    const cat = MENU_DB[state.category];
+    const menu = item.menuId ? cat.menus.find(m => m.id === item.menuId) : null;
+    itemName = menu ? menu.name : item.stationLabel;
+  } else if (item.type === 'rest') {
+    itemName = item.name;
+  } else if (item.type === 'finale') {
+    const cat = MENU_DB[state.category];
+    const menu = item.menuId ? cat.menus.find(m => m.id === item.menuId) : null;
+    itemName = menu ? menu.name : '実戦メニュー';
+  }
+  showDeleteConfirm(idx, itemName);
+}
+
+function showDeleteConfirm(idx, itemName) {
+  state.activeAction = { kind: 'deleteConfirm', itemIndex: idx };
+  document.getElementById('sheetTitle').textContent = '削除しますか？';
+  document.getElementById('sheetSub').textContent = `「${itemName}」をタイムラインから削除します`;
+  document.getElementById('sheetTabs').innerHTML = '';
+  document.getElementById('sheetBody').innerHTML = `
+    <div style="padding: 8px 0 4px;">
+      <button class="primary-btn" style="background: var(--warn); box-shadow: 0 4px 0 #a52716, 0 10px 20px -6px rgba(232,54,31,0.35);" onclick="confirmDelete()">🗑 削除する</button>
+      <button class="secondary-btn" onclick="closeSheet()">キャンセル</button>
+    </div>
+  `;
+  openSheet();
+}
+
+function confirmDelete() {
+  const idx = state.activeAction.itemIndex;
+  state.timeline.splice(idx, 1);
+  closeSheet();
+  renderTimeline();
+}
+
+// ========== Add type picker ==========
+function openAddType(insertAt) {
+  state.activeAction = { kind: 'addType', insertAt };
+  document.getElementById('sheetTitle').textContent = '何を追加する？';
+  document.getElementById('sheetSub').textContent = 'タイムラインに追加する種類を選んでください';
+  document.getElementById('sheetTabs').innerHTML = '';
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="type-grid">
+      <button class="type-card" onclick="addNewItem('station')">
+        <div class="type-icon station">⚾</div>
+        <div class="type-body">
+          <div class="type-title">ステーション</div>
+          <div class="type-desc">メニューを1つ選んで実施する練習枠</div>
+        </div>
+      </button>
+      <button class="type-card" onclick="addNewItem('rest')">
+        <div class="type-icon rest">☕</div>
+        <div class="type-body">
+          <div class="type-title">休憩</div>
+          <div class="type-desc">水分補給・もぐもぐタイムなど</div>
+        </div>
+      </button>
+      <button class="type-card" onclick="addNewItem('finale')">
+        <div class="type-icon finale">🏆</div>
+        <div class="type-body">
+          <div class="type-title">実戦メニュー</div>
+          <div class="type-desc">紅白戦・シートノック・ケース打撃など</div>
+        </div>
+      </button>
+    </div>
+  `;
+  openSheet();
+}
+
+function addNewItem(type) {
+  const insertAt = state.activeAction.insertAt;
+  let newItem;
+  if (type === 'station') {
+    const stationCount = state.timeline.filter(i => i.type === 'station').length + 1;
+    newItem = { type: 'station', stationLabel: `ステーション${stationCount}`, menuId: null, duration: 25 };
+  } else if (type === 'rest') {
+    newItem = { type: 'rest', name: '水分補給', duration: 10 };
+  } else if (type === 'finale') {
+    newItem = { type: 'finale', menuId: null, duration: 30 };
+  }
+  state.timeline.splice(insertAt, 0, newItem);
+  closeSheet();
+  renderTimeline();
+}
+
+// ========== Menu picker ==========
+function openMenuPicker(idx) {
+  state.activeAction = { kind: 'menu', itemIndex: idx };
+  state.activeTab = 'all';
+  document.getElementById('sheetTitle').textContent = state.timeline[idx].stationLabel || 'メニュー選択';
+  document.getElementById('sheetSub').textContent = 'メニューを選んでください';
+  renderMenuTabs();
+  renderMenuList();
+  openSheet();
+}
+
+function openFinalePicker(idx) {
+  state.activeAction = { kind: 'finale', itemIndex: idx };
+  state.activeTab = 'all';
+  document.getElementById('sheetTitle').textContent = '締めの実戦メニュー';
+  document.getElementById('sheetSub').textContent = '試合形式・ケース練習などで締めくくる';
+  renderMenuTabs();
+  renderMenuList();
+  openSheet();
+}
+
+function renderMenuTabs() {
   const cat = MENU_DB[state.category];
   let html = '';
   cat.categories.forEach(c => {
-    html += `<button class="tab-btn ${state.activeTab === c.id ? 'active' : ''}" onclick="selectTab('${c.id}')">${c.name}</button>`;
+    if (state.activeAction.kind === 'finale' && c.id !== 'all' && c.id !== cat.finaleCategory) return;
+    html += `<button class="tab-btn ${state.activeTab === c.id ? 'active' : ''}" onclick="selectMenuTab('${c.id}')">${c.name}</button>`;
   });
   document.getElementById('sheetTabs').innerHTML = html;
 }
+function selectMenuTab(tabId) { state.activeTab = tabId; renderMenuTabs(); renderMenuList(); }
 
-function selectTab(tabId) {
-  state.activeTab = tabId;
-  renderTabs();
-  renderMenus();
-}
-
-function renderMenus() {
+function renderMenuList() {
   const cat = MENU_DB[state.category];
   const body = document.getElementById('sheetBody');
   let menus = cat.menus;
+  if (state.activeAction.kind === 'finale') menus = menus.filter(m => m.cat === cat.finaleCategory);
+  if (state.activeTab !== 'all') menus = menus.filter(m => m.cat === state.activeTab);
 
-  if (state.activeSlot.type === 'finale') {
-    menus = menus.filter(m => m.cat === cat.finaleCategory);
-  }
-  if (state.activeTab !== 'all') {
-    menus = menus.filter(m => m.cat === state.activeTab);
-  }
+  if (menus.length === 0) { body.innerHTML = '<div class="menu-empty">該当するメニューがありません</div>'; return; }
 
-  // Check which menus are already used (to gray out)
-  const usedIds = new Set(state.selectedMenus.filter(Boolean));
-  if (state.finale) usedIds.add(state.finale);
-
-  if (menus.length === 0) {
-    body.innerHTML = '<div class="menu-empty">このカテゴリには該当するメニューがありません</div>';
-    return;
-  }
+  const currentMenuId = state.timeline[state.activeAction.itemIndex].menuId;
+  // Used elsewhere = used in any other station/finale slot
+  const usedElsewhere = new Set();
+  state.timeline.forEach((it, i) => {
+    if (i === state.activeAction.itemIndex) return;
+    if ((it.type === 'station' || it.type === 'finale') && it.menuId) usedElsewhere.add(it.menuId);
+  });
 
   let html = '<div class="menu-grid">';
   menus.forEach(m => {
-    const currentSlotMenuId = state.activeSlot.type === 'finale' ? state.finale : state.selectedMenus[state.activeSlot.index];
-    const isSelected = currentSlotMenuId === m.id;
-    const isUsedElsewhere = usedIds.has(m.id) && !isSelected;
+    const isSelected = currentMenuId === m.id;
+    const isUsed = usedElsewhere.has(m.id) && !isSelected;
     html += `
-      <button class="menu-card ${isSelected ? 'selected' : ''} ${isUsedElsewhere ? 'disabled' : ''}" onclick="selectMenu('${m.id}')">
+      <button class="menu-card ${isSelected ? 'selected' : ''} ${isUsed ? 'disabled' : ''}" onclick="pickMenu('${m.id}')">
         <div class="menu-card-top">
           <div class="menu-card-title">${m.name}</div>
         </div>
@@ -1124,7 +1462,7 @@ function renderMenus() {
             if (t === 'solo') return '<span class="menu-tag solo">自主OK</span>';
             return `<span class="menu-tag tool">${t}</span>`;
           }).join('')}
-          ${isUsedElsewhere ? '<span class="menu-tag">他枠で使用中</span>' : ''}
+          ${isUsed ? '<span class="menu-tag">他枠で使用中</span>' : ''}
         </div>
       </button>`;
   });
@@ -1132,112 +1470,192 @@ function renderMenus() {
   body.innerHTML = html;
 }
 
-function selectMenu(menuId) {
-  if (!state.activeSlot) return;
-  if (state.activeSlot.type === 'finale') {
-    state.finale = menuId;
-  } else {
-    state.selectedMenus[state.activeSlot.index] = menuId;
-  }
+function pickMenu(menuId) {
+  state.timeline[state.activeAction.itemIndex].menuId = menuId;
   closeSheet();
-  renderSlots();
+  renderTimeline();
 }
 
-// ========== STEP 4: Summary ==========
+// ========== Rest picker ==========
+function openRestPicker(idx) {
+  state.activeAction = { kind: 'rest', itemIndex: idx };
+  document.getElementById('sheetTitle').textContent = '休憩タイプを選ぶ';
+  document.getElementById('sheetSub').textContent = '休憩の名前と推奨時間が変わります';
+  document.getElementById('sheetTabs').innerHTML = '';
+  let html = '<div class="type-grid">';
+  REST_PRESETS.forEach((preset, i) => {
+    html += `
+      <button class="type-card" onclick="pickRest(${i})">
+        <div class="type-icon rest">☕</div>
+        <div class="type-body">
+          <div class="type-title">${preset.name}</div>
+          <div class="type-desc">推奨 ${preset.duration}分</div>
+        </div>
+      </button>`;
+  });
+  html += '</div>';
+  document.getElementById('sheetBody').innerHTML = html;
+  openSheet();
+}
+function pickRest(presetIdx) {
+  const preset = REST_PRESETS[presetIdx];
+  const item = state.timeline[state.activeAction.itemIndex];
+  item.name = preset.name;
+  item.duration = preset.duration;
+  closeSheet();
+  renderTimeline();
+}
+
+// ========== Duration picker ==========
+function openDurationPicker(idx) {
+  state.activeAction = { kind: 'duration', itemIndex: idx };
+  const currentDur = state.timeline[idx].duration;
+  document.getElementById('sheetTitle').textContent = '時間を変更';
+  document.getElementById('sheetSub').textContent = 'プリセットから選ぶか、自由に入力してください';
+  document.getElementById('sheetTabs').innerHTML = '';
+
+  const presets = [5, 10, 15, 20, 25, 30, 40, 60];
+  let html = '<div class="dur-presets">';
+  presets.forEach(p => {
+    html += `<button class="dur-btn ${p === currentDur ? 'selected' : ''}" onclick="pickDuration(${p})">${p}分</button>`;
+  });
+  html += '</div>';
+  html += `
+    <div class="dur-custom">
+      <span class="dur-custom-label">自由入力</span>
+      <div class="dur-stepper">
+        <button class="dur-step-btn" onclick="adjustCustomDur(-5)">−</button>
+        <input type="number" class="dur-input" id="customDurInput" value="${currentDur}" min="1" max="180">
+        <span style="font-size:13px; color:var(--ink-2)">分</span>
+        <button class="dur-step-btn" onclick="adjustCustomDur(5)">＋</button>
+      </div>
+    </div>
+    <button class="dark-btn" style="margin-top:14px;" onclick="applyCustomDur()">この時間で決定</button>
+  `;
+  document.getElementById('sheetBody').innerHTML = html;
+  openSheet();
+}
+function pickDuration(min) {
+  state.timeline[state.activeAction.itemIndex].duration = min;
+  closeSheet();
+  renderTimeline();
+}
+function adjustCustomDur(delta) {
+  const input = document.getElementById('customDurInput');
+  const v = Math.max(1, Math.min(180, parseInt(input.value || 0) + delta));
+  input.value = v;
+}
+function applyCustomDur() {
+  const input = document.getElementById('customDurInput');
+  const v = Math.max(1, Math.min(180, parseInt(input.value || 0)));
+  state.timeline[state.activeAction.itemIndex].duration = v;
+  closeSheet();
+  renderTimeline();
+}
+
+// ========== Sheet generic ==========
+function openSheet() {
+  document.getElementById('sheetBg').classList.add('open');
+  document.getElementById('sheet').classList.add('open');
+}
+function closeSheet() {
+  document.getElementById('sheetBg').classList.remove('open');
+  document.getElementById('sheet').classList.remove('open');
+  state.activeAction = null;
+}
+
+// ========== Step 5: Summary ==========
 function renderSummary() {
-  const pattern = PATTERNS[state.adultCount];
   const cat = MENU_DB[state.category];
   const catName = CATEGORY_LABELS[state.category];
-
+  const pattern = PATTERNS[state.adultCount];
   const today = new Date();
   const dateStr = `${today.getMonth() + 1}月${today.getDate()}日`;
 
   document.getElementById('heroLabel').textContent = `${dateStr} / ${pattern.label}`;
   document.getElementById('heroTitle').textContent = `${catName} 練習メニュー`;
-  document.getElementById('heroMeta').textContent = `大人${state.adultCount === 1 ? '1-2' : state.adultCount === 2 ? '3-4' : '5+'}人 ／ ${pattern.stations}ステーション制 ／ 半日（8:00-12:00）`;
+  document.getElementById('heroMeta').textContent = `${state.startTime}〜${state.endTime}（${getPracticeDuration()}分） / 大人${state.adultCount === 1 ? '1-2' : state.adultCount === 2 ? '3-4' : '5+'}人`;
 
-  const schedule = buildSchedule();
+  let cursor = timeToMin(state.startTime);
   let html = '';
-
-  schedule.forEach(item => {
+  state.timeline.forEach(item => {
+    const startStr = fmtTime(cursor);
+    cursor += item.duration;
     if (item.type === 'fixed') {
       html += `
-        <div class="summary-item rest">
-          <div class="summary-item-time">${item.time}</div>
+        <div class="summary-item fixed">
+          <div class="summary-item-time">${startStr}</div>
           <div class="summary-item-body">
             <div class="summary-item-title">${item.title}</div>
-            <div class="summary-item-desc">${item.label} / ${item.duration}分</div>
+            <div class="summary-item-desc">${item.label}</div>
           </div>
+          <div class="summary-dur">${item.duration}分</div>
         </div>`;
     } else if (item.type === 'station') {
-      const menuId = state.selectedMenus[item.index];
-      const menu = cat.menus.find(m => m.id === menuId);
-      if (!menu) return;
+      const menu = cat.menus.find(m => m.id === item.menuId);
       html += `
         <div class="summary-item">
-          <div class="summary-item-time">ST.${item.index + 1}</div>
+          <div class="summary-item-time">${startStr}</div>
           <div class="summary-item-body">
-            <div class="summary-item-title">${menu.name}</div>
-            <div class="summary-item-desc">${menu.desc}</div>
+            <div class="summary-item-title">${menu ? menu.name : '(未選択)'}</div>
+            <div class="summary-item-desc">${item.stationLabel}${menu ? ' / ' + menu.desc : ''}</div>
           </div>
+          <div class="summary-dur">${item.duration}分</div>
         </div>`;
-    } else if (item.type === 'block') {
+    } else if (item.type === 'rest') {
       html += `
-        <div class="summary-item" style="background:var(--bg-dark); color:#fff; border-left-color:var(--accent-2);">
-          <div class="summary-item-time" style="color:var(--accent-2)">${item.time}</div>
+        <div class="summary-item rest">
+          <div class="summary-item-time">${startStr}</div>
           <div class="summary-item-body">
-            <div class="summary-item-title">BLOCK ${item.blockNum} 開始（${item.duration}分）</div>
-            <div class="summary-item-desc" style="color:rgba(255,255,255,0.7)">${item.rotateMin}分ごとに全員ステーション交代</div>
+            <div class="summary-item-title">${item.name}</div>
+            <div class="summary-item-desc">休憩・水分補給</div>
           </div>
+          <div class="summary-dur">${item.duration}分</div>
         </div>`;
     } else if (item.type === 'finale') {
-      const menu = cat.menus.find(m => m.id === state.finale);
-      if (!menu) return;
+      const menu = cat.menus.find(m => m.id === item.menuId);
       html += `
         <div class="summary-item finale">
-          <div class="summary-item-time">${item.time}</div>
+          <div class="summary-item-time">${startStr}</div>
           <div class="summary-item-body">
-            <div class="summary-item-title">🏆 ${menu.name}</div>
-            <div class="summary-item-desc">${menu.desc} / ${item.duration}分</div>
+            <div class="summary-item-title">🏆 ${menu ? menu.name : '(未選択)'}</div>
+            <div class="summary-item-desc">${menu ? menu.desc : '実戦メニュー'}</div>
           </div>
+          <div class="summary-dur">${item.duration}分</div>
         </div>`;
     }
   });
-
   document.getElementById('summaryList').innerHTML = html;
-
-  // Generate copy text
   document.getElementById('copyBox').textContent = generateCopyText();
 }
 
 function generateCopyText() {
-  const pattern = PATTERNS[state.adultCount];
   const cat = MENU_DB[state.category];
   const catName = CATEGORY_LABELS[state.category];
+  const pattern = PATTERNS[state.adultCount];
   const today = new Date();
   const dateStr = `${today.getMonth() + 1}/${today.getDate()}`;
-  const schedule = buildSchedule();
-
   let lines = [];
   lines.push(`【${dateStr} 長地ファイヤードラゴンズ 練習メニュー】`);
-  lines.push(`▼${catName}の日 / ${pattern.label} (大人${state.adultCount === 1 ? '1-2' : state.adultCount === 2 ? '3-4' : '5+'}人)`);
-  lines.push(`${pattern.stations}ステーション制 / ${pattern.rotateMin}分ローテ`);
+  lines.push(`▼${catName}の日 / ${pattern.label}（大人${state.adultCount === 1 ? '1-2' : state.adultCount === 2 ? '3-4' : '5+'}人）`);
+  lines.push(`時間：${state.startTime}〜${state.endTime}（${getPracticeDuration()}分）`);
   lines.push('');
-
-  schedule.forEach(item => {
+  let cursor = timeToMin(state.startTime);
+  state.timeline.forEach(item => {
+    const startStr = fmtTime(cursor);
+    cursor += item.duration;
     if (item.type === 'fixed') {
-      lines.push(`${item.time} ${item.title}（${item.duration}分）`);
-    } else if (item.type === 'block') {
-      lines.push(`─ ${item.time} ブロック${item.blockNum}（${item.duration}分・${item.rotateMin}分ローテ）─`);
+      lines.push(`${startStr} ${item.title}（${item.duration}分）`);
     } else if (item.type === 'station') {
-      const menu = cat.menus.find(m => m.id === state.selectedMenus[item.index]);
-      if (menu) lines.push(`  ST.${item.index + 1} ${menu.name}`);
+      const menu = cat.menus.find(m => m.id === item.menuId);
+      lines.push(`${startStr} 【${item.stationLabel}】${menu ? menu.name : '(未選択)'}（${item.duration}分）`);
+    } else if (item.type === 'rest') {
+      lines.push(`${startStr} ☕${item.name}（${item.duration}分）`);
     } else if (item.type === 'finale') {
-      const menu = cat.menus.find(m => m.id === state.finale);
-      if (menu) lines.push(`${item.time} 【実戦】${menu.name}（${item.duration}分）`);
+      const menu = cat.menus.find(m => m.id === item.menuId);
+      lines.push(`${startStr} 🏆【実戦】${menu ? menu.name : '(未選択)'}（${item.duration}分）`);
     }
   });
-
   lines.push('');
   lines.push('▼ 持ち物：水分2本以上・補食・タオル');
   return lines.join('\n');
@@ -1246,39 +1664,43 @@ function generateCopyText() {
 function copyToClipboard() {
   const text = document.getElementById('copyBox').textContent;
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(showToast);
+    navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
   } else {
-    // Fallback
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); showToast(); }
-    catch(e) { alert('コピーに失敗しました。長押しで選択してください。'); }
-    document.body.removeChild(ta);
+    fallbackCopy(text);
   }
 }
-
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(); }
+  catch(e) { alert('コピーに失敗しました。長押しで選択してください。'); }
+  document.body.removeChild(ta);
+}
 function showToast() {
   const t = document.getElementById('toast');
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 1800);
 }
-
 function resetApp() {
   state.screen = 1;
   state.category = null;
   state.adultCount = null;
-  state.selectedMenus = [];
-  state.finale = null;
+  state.startTime = '08:00';
+  state.endTime = '12:00';
+  state.timeline = [];
   document.querySelectorAll('.choice-card, .adult-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('startTime').value = '08:00';
+  document.getElementById('endTime').value = '12:00';
   goToScreen(1);
 }
 
-// Init
 updateSteps();
 updateHeader();
 updateBottomBar();
+updateDuration();
 </script>
 </body>
 </html>
